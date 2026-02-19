@@ -1,0 +1,5 @@
+> dnf -y install nmstate
+
+> ./openshift-install agent create image --dir=ocp-install-dir --log-level=debug
+
+> ls -l /dev/disk/by-path/

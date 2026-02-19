@@ -1,0 +1,106 @@
+apiVersion: v1beta1
+kind: AgentConfig
+metadata:
+  name: ayush
+rendezvousIP: 10.74.236.124
+hosts:
+  - hostname: master0.ayush.example.com
+    role: master
+    rootDeviceHints:
+      deviceName: "/dev/disk/by-path/pci-0000:03:00.0-sas-phy0-lun-0"
+    interfaces:
+      - name: ens192
+        macAddress: 00:50:56:86:B2:29
+    networkConfig:
+      interfaces:
+        - name: ens192
+          type: ethernet
+          state: up
+          mac-address: 00:50:56:86:B2:29
+          ipv4:
+            enabled: true
+            dhcp: true
+      dns-resolver:
+        config:
+          server:
+            - 10.74.234.38
+  - hostname: master1.ayush.example.com
+    role: master
+    rootDeviceHints:
+      deviceName: "/dev/disk/by-path/pci-0000:03:00.0-sas-phy0-lun-0"
+    interfaces:
+      - name: ens192
+        macAddress: 00:50:56:86:5D:CF
+    networkConfig:
+      interfaces:
+        - name: ens192
+          type: ethernet
+          state: up
+          mac-address: 00:50:56:86:5D:CF
+          ipv4:
+            enabled: true
+            dhcp: true
+      dns-resolver:
+        config:
+          server:
+            - 10.74.234.38
+  - hostname: master2.ayush.example.com
+    role: master
+    rootDeviceHints:
+      deviceName: "/dev/disk/by-path/pci-0000:03:00.0-sas-phy0-lun-0"
+    interfaces:
+      - name: ens192
+        macAddress: 00:50:56:86:90:AB
+    networkConfig:
+      interfaces:
+        - name: ens192
+          type: ethernet
+          state: up
+          mac-address: 00:50:56:86:90:AB
+          ipv4:
+            enabled: true
+            dhcp: true
+      dns-resolver:
+        config:
+          server:
+            - 10.74.234.38
+  - hostname: compute0.ayush.example.com
+    role: worker
+    rootDeviceHints:
+      deviceName: "/dev/disk/by-path/pci-0000:03:00.0-scsi-0:0:0:0"
+    interfaces:
+      - name: ens192
+        macAddress: 00:50:56:86:F3:EB
+    networkConfig:
+      interfaces:
+        - name: ens192
+          type: ethernet
+          state: up
+          mac-address: 00:50:56:86:F3:EB
+          ipv4:
+            enabled: true
+            dhcp: true
+      dns-resolver:
+        config:
+          server:
+            - 10.74.234.38
+  - hostname: compute1.ayush.example.com
+    role: worker
+    rootDeviceHints:
+      deviceName: "/dev/disk/by-path/pci-0000:03:00.0-scsi-0:0:0:0"
+    interfaces:
+      - name: ens192
+        macAddress: 00:50:56:86:56:C7
+    networkConfig:
+      interfaces:
+        - name: ens192
+          type: ethernet
+          state: up
+          mac-address: 00:50:56:86:56:C7
+          ipv4:
+            enabled: true
+            dhcp: true
+      dns-resolver:
+        config:
+          server:
+            - 10.74.234.38

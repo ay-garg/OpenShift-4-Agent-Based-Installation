@@ -1,0 +1,50 @@
+additionalTrustBundlePolicy: Proxyonly
+apiVersion: v1
+baseDomain: example.com
+compute:
+- architecture: amd64
+  hyperthreading: Enabled
+  name: worker
+  platform: {}
+  replicas: 2
+controlPlane:
+  architecture: amd64
+  hyperthreading: Enabled
+  name: master
+  platform: {}
+  replicas: 3
+metadata:
+  creationTimestamp: null
+  name: ayush
+networking:
+  clusterNetwork:
+  - cidr: 10.128.0.0/14
+    hostPrefix: 23
+  machineNetwork:
+  - cidr: 10.74.232.0/21
+  networkType: OVNKubernetes
+  serviceNetwork:
+  - 172.30.0.0/16
+platform:
+  baremetal:
+    hosts:
+      - name: master0.ayush.example.com
+        role: master
+        bootMACAddress: 00:50:56:86:B2:29
+      - name: master1.ayush.example.com
+        role: master
+        bootMACAddress: 00:50:56:86:5D:CF
+      - name: master2.ayush.example.com
+        role: master
+        bootMACAddress: 00:50:56:86:90:AB
+      - name: compute0.ayush.example.com
+        role: compute
+        bootMACAddress: 00:50:56:86:F3:EB
+      - name: compute1.ayush.example.com
+        role: compute
+        bootMACAddress: 00:50:56:86:56:C7
+    apiVIP: "10.74.236.126"
+    ingressVIP: "10.74.236.127"
+publish: External
+pullSecret: '{"auths"......'
+sshKey: ssh-rsa AAAA.....
